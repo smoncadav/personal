@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidatos Colombia 2026 – Agenda de Innovación</title>
+  <style>
+    :root {
+      --alto: #16a34a;
+      --alto-bg: #dcfce7;
+      --medio: #d97706;
+      --medio-bg: #fef3c7;
+      --bajo: #dc2626;
+      --bajo-bg: #fee2e2;
+      --none: #9ca3af;
+      --none-bg: #f3f4f6;
+
+      --senador: #7c3aed;
+      --senador-light: #ede9fe;
+      --camara: #0369a1;
+      --camara-light: #e0f2fe;
+      --precandidato: #b45309;
+      --precandidato-light: #fef3c7;
+      --candidato: #be123c;
+      --candidato-light: #ffe4e6;
+
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --subtext: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 32px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--subtext);
+      font-size: 0.95rem;
+    }
+
+    .flag {
+      display: inline-flex;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .flag span {
+      display: inline-block;
+      width: 14px;
+      height: 30px;
+      border-radius: 2px;
+    }
+
+    /* Leyenda */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--subtext);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Secciones */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .section-header .icon {
+      font-size: 1.2rem;
+    }
+
+    .senador-header   { background: var(--senador-light);     color: var(--senador); }
+    .camara-header    { background: var(--camara-light);      color: var(--camara); }
+    .pre-header       { background: var(--precandidato-light); color: var(--precandidato); }
+    .cand-header      { background: var(--candidato-light);   color: var(--candidato); }
+
+    /* Tabla */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      min-width: 640px;
+    }
+
+    thead tr {
+      background: #f1f5f9;
+    }
+
+    th {
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtext);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.name-col { text-align: left; min-width: 190px; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    td {
+      padding: 14px;
+      vertical-align: middle;
+    }
+
+    td.name-cell {
+      min-width: 190px;
+    }
+
+    .candidate-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .candidate-party {
+      font-size: 0.75rem;
+      color: var(--subtext);
+      margin-top: 2px;
+    }
+
+    .candidate-role {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-top: 4px;
+    }
+
+    .pill-senador     { background: var(--senador-light);     color: var(--senador); }
+    .pill-camara      { background: var(--camara-light);      color: var(--camara); }
+    .pill-pre         { background: var(--precandidato-light); color: var(--precandidato); }
+    .pill-candidato   { background: var(--candidato-light);   color: var(--candidato); }
+
+    /* Celdas de puntaje */
+    td.score-cell {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-width: 90px;
+    }
+
+    .badge-label {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .badge-desc {
+      font-size: 0.65rem;
+      color: var(--subtext);
+      text-align: center;
+      max-width: 110px;
+      line-height: 1.3;
+    }
+
+    .alto   { background: var(--alto-bg);  color: var(--alto); }
+    .medio  { background: var(--medio-bg); color: var(--medio); }
+    .bajo   { background: var(--bajo-bg);  color: var(--bajo); }
+    .ninguno{ background: var(--none-bg);  color: var(--none); }
+
+    /* Barras visuales */
+    .bar-wrap {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .bar { height: 100%; border-radius: 4px; }
+    .bar.alto   { width: 100%; background: var(--alto); }
+    .bar.medio  { width: 60%;  background: var(--medio); }
+    .bar.bajo   { width: 25%;  background: var(--bajo); }
+    .bar.ninguno{ width: 5%;   background: var(--none); }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--subtext);
+    }
+
+    .sources {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 0.78rem;
+      color: var(--subtext);
+    }
+    .sources strong { color: var(--text); display: block; margin-bottom: 6px; }
+    .sources a { color: #3b82f6; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="flag">
+    <span style="background:#FCD116;"></span>
+    <span style="background:#003087;"></span>
+    <span style="background:#CE1126;"></span>
+  </div>
+  <h1>Candidatos Colombia 2026</h1>
+  <p>Agenda de Innovación, Tecnología, Emprendimiento y Educación</p>
+</header>
+
+<!-- LEYENDA -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--alto-bg);border:2px solid var(--alto)"></div> Alto – Propuesta concreta y explícita</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--medio-bg);border:2px solid var(--medio)"></div> Medio – Mención o propuesta parcial</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--bajo-bg);border:2px solid var(--bajo)"></div> Bajo – Posición difusa o marginal</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--none-bg);border:2px solid var(--none)"></div> Sin posición declarada</div>
+</div>
+
+<!-- =============== SENADORES =============== -->
+<div class="section">
+  <div class="section-header senador-header">
+    <span class="icon">🏛️</span> Candidatos al Senado
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="name-col">Candidato</th>
+          <th>🤖 Inteligencia Artificial</th>
+          <th>🚀 Emprendimiento</th>
+          <th>📚 Educación</th>
+          <th>🔬 Ciencia y Tecnología</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- Adalín Sepúlveda -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Adalín Sepúlveda Lozano</div>
+            <div class="candidate-party">Con Toda Por Colombia</div>
+            <span class="candidate-role pill-senador">Senado</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">IA como eje de inversión pública y modernización</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Industrias público-privadas de alto valor agregado</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Trabajo con U. Andes y U. Distrital en formación tech</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Cofundador CBW EAI (edtech, govtech, fintech); ML y transformación digital</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Fernando Basto -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Fernando Basto Correa</div>
+            <div class="candidate-party">Salvación Nacional</div>
+            <span class="candidate-role pill-senador">Senado</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Transformación digital como herramienta de gestión</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">"Colombia debe respaldar al que emprende": menos trámites, menos impuestos</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No es eje central de su campaña</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">25+ años en transformación digital y estrategia empresarial</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Carlos Redondo / Gaitana IA -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Carlos Redondo</div>
+            <div class="candidate-party">Proyecto Gaitana IA · Circunscripción indígena</div>
+            <span class="candidate-role pill-senador">Senado</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Decisiones legislativas guiadas por IA y votaciones ciudadanas en blockchain</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No tiene propuesta específica de emprendimiento</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No es eje de la propuesta</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Ingeniero mecatrónico; propone legislar con datos y trazabilidad en Ethereum</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Olga Lucía Velásquez -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Olga Lucía Velásquez</div>
+            <div class="candidate-party">En lista al Senado (periodo saliente)</div>
+            <span class="candidate-role pill-senador">Senado</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Proyectos de ley para regular IA de forma ética y competitiva</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No es su eje principal</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Vincula tecnología al sistema educativo en propuestas legislativas</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Agenda TIC con enfoque regulatorio e innovación responsable</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Alfredo de Luque -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Alfredo de Luque Zuleta</div>
+            <div class="candidate-party">Bancada interparlamentaria TIC</div>
+            <span class="candidate-role pill-senador">Senado</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No tiene propuesta específica en IA</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Impulsa recursos para ciencia articulada con el SENA</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Promueve formación técnica SENA y educación STEM</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Reglamentación de la ciencia como derecho; bancada TIC</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =============== CÁMARA =============== -->
+<div class="section">
+  <div class="section-header camara-header">
+    <span class="icon">🏢</span> Candidatos a la Cámara de Representantes
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="name-col">Candidato</th>
+          <th>🤖 Inteligencia Artificial</th>
+          <th>🚀 Emprendimiento</th>
+          <th>📚 Educación</th>
+          <th>🔬 Ciencia y Tecnología</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Alba Rincón -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Alba Luz Rincón</div>
+            <div class="candidate-party">Proyecto Gaitana IA · Circunscripción indígena</div>
+            <span class="candidate-role pill-camara">Cámara</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Parte del proyecto Gaitana IA: democracia digital y participación ciudadana vía IA</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">Enfoque en representación indígena y participación digital</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Antropóloga; vincula comunidades a plataformas digitales</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Uso de blockchain (Ethereum) y plataformas digitales de votación</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.75rem;color:#94a3b8;margin-top:8px;padding-left:4px;">
+    * Información disponible limitada para candidatos a la Cámara con agenda TIC explícita.
+  </p>
+</div>
+
+<!-- =============== PRE-CANDIDATOS PRESIDENCIALES =============== -->
+<div class="section">
+  <div class="section-header pre-header">
+    <span class="icon">⭐</span> Pre-candidatos Presidenciales — Gran Consulta por Colombia (8 mar 2026)
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="name-col">Candidato</th>
+          <th>🤖 Inteligencia Artificial</th>
+          <th>🚀 Emprendimiento</th>
+          <th>📚 Educación</th>
+          <th>🔬 Ciencia y Tecnología</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- David Luna -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">David Luna</div>
+            <div class="candidate-party">Exministro TIC · Empresario de software</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">IA para combatir evasión fiscal (~30 billones recuperables)</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Período de gracia de 5 años para startups tech y agroindustriales</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Bootcamps, reskilling, STEM y formación modular corta</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Exministro TIC; modernización total del Estado con herramientas digitales</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Juan Daniel Oviedo -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Juan Daniel Oviedo</div>
+            <div class="candidate-party">Exdirector DANE</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Herramientas de IA para análisis financiero y detección de lavado de activos</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Propone reducir barreras para economía formal</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Reconversión laboral y datos en política educativa</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Gobierno basado en datos; expertise estadístico y analítica avanzada</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Aníbal Gaviria -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Aníbal Gaviria</div>
+            <div class="candidate-party">Exgobernador Antioquia · Exalcalde Medellín</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No tiene propuesta específica en IA</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Defiende explícitamente a empresarios y emprendedores; modifica tasas de usura para crédito accesible</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Descentralización educativa (del 20% al 50% de gestión regional)</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No es eje central de su programa</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Vicky Dávila -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Vicky Dávila</div>
+            <div class="candidate-party">Periodista · Directora Semana</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No menciona IA en sus propuestas centrales</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Eliminar regulaciones y trámites para empresas; 2 millones de empleos formales</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No tiene propuesta educativa desarrollada</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">Agenda económica liberal sin componente tecnológico definido</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Enrique Peñalosa -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Enrique Peñalosa</div>
+            <div class="candidate-party">Exalcalde de Bogotá (2 períodos)</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No menciona IA de forma explícita</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Atracción de inversión privada y mejora del entorno de negocios</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Ciudad inteligente y calidad educativa en su trayectoria</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">Foco en infraestructura urbana, no en agenda tecnológica digital</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Paloma Valencia -->
+        <tr>
+          <td class="name-cell">
+            <div class="candidate-name">Paloma Valencia</div>
+            <div class="candidate-party">Centro Democrático · Senadora</div>
+            <span class="candidate-role pill-pre">Pre-candidato</span>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No tiene propuesta específica en IA</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label bajo">Bajo</span>
+              <span class="badge-desc">No es eje central de su campaña</span>
+              <div class="bar-wrap"><div class="bar bajo"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label alto">Alto</span>
+              <span class="badge-desc">Fortalece tecnología en educación; reforma del sistema educativo</span>
+              <div class="bar-wrap"><div class="bar alto"></div></div>
+            </div>
+          </td>
+          <td class="score-cell">
+            <div class="badge">
+              <span class="badge-label medio">Medio</span>
+              <span class="badge-desc">Agenda de reforma del sistema de salud y pensional con herramientas digitales</span>
+              <div class="bar-wrap"><div class="bar medio"></div></div>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =============== NOTA METODOLÓGICA =============== -->
+<div class="sources">
+  <strong>Nota metodológica</strong>
+  Los niveles (Alto / Medio / Bajo) se asignan con base en propuestas públicas declaradas, trayectoria verificable y menciones en debates y medios. La categoría "Candidato presidencial" no se incluye porque las elecciones presidenciales de primera vuelta son el 31 de mayo de 2026 y aún no hay candidatos formalmente inscritos; los aquí listados son pre-candidatos participantes en la Gran Consulta por Colombia del 8 de marzo de 2026.
+  <br><br>
+  <strong>Fuentes</strong>
+  <a href="https://elextramedios.com/2026/02/27/adalin-sepulveda-lozano-presenta-su-candidatura-al-senado-con-una-apuesta-por-la-innovacion-y-el-desarrollo-tecnologico-de-colombia/">El Extramedios – Adalín Sepúlveda</a> ·
+  <a href="https://www.vanguardia.com/politica/elecciones/2026/02/25/que-proponen-los-candidatos-de-la-gran-consulta-por-colombia/">Vanguardia – Gran Consulta</a> ·
+  <a href="https://www.semana.com/politica/articulo/debate-presidencial-de-semana-estas-son-las-propuestas-de-los-nueve-candidatos-de-la-gran-consulta-por-colombia/202634/">Semana – Debate presidencial</a> ·
+  <a href="https://www.infobae.com/colombia/2026/02/20/elecciones-2026-cabezas-de-lista-al-senado-pasan-al-tablero-en-infobae-y-exponen-sus-principales-propuestas/">Infobae – Propuestas Senado</a> ·
+  <a href="https://www.elespectador.com/politica/elecciones-colombia-2026/el-rostro-detras-de-gaitana-ia-la-candidata-al-congreso-hecha-con-inteligencia-artificial-noticias-hoy/">El Espectador – Gaitana IA</a>
+</div>
+
+<footer>
+  <p>Generado el 3 de marzo de 2026 · Solo fines informativos · No constituye endorsement político</p>
+</footer>
+
+</body>
+</html>
